@@ -8,13 +8,14 @@ const gotas = (await getCollection('gotas')).sort(
 
 const categorias = [...new Set(gotas.map((g) => g.data.categoria))];
 ---
-<Layout title="Contra-Gotas — Instituto Hernandes">
+<Layout title="Vídeos — Instituto Hernandes">
   <header>
     <nav class="topnav">
-      <a href="/">Saberes</a>
-      <a href="/gotas/" class="active">Contra-Gotas</a>
+      <a href="/">Livros</a>
+      <a href="/ebooks/">E-Books</a>
+      <a href="/gotas/" class="active">Vídeos</a>
     </nav>
-    <h1>Contra-Gotas</h1>
+    <h1>Vídeos</h1>
     <p>Vídeos curtos, conhecimento rico e específico sobre um assunto por vez</p>
   </header>
 

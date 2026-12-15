@@ -16,11 +16,13 @@
     "gray-matter": "^4.0.3"
   },
   "devDependencies": {
+    "@supabase/supabase-js": "^2.45.0",
     "@tiptap/pm": "^3.29.2",
     "@tiptap/react": "^3.29.2",
     "@tiptap/starter-kit": "^3.29.2",
     "esbuild": "^0.28.1",
     "express": "^5.2.1",
+    "pdfjs-dist": "^4.6.82",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "tiptap-markdown": "^0.9.0"

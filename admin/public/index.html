@@ -39,6 +39,38 @@
     .login-box input{ padding:10px; border:1px solid #d8d3c8; border-radius:4px; font-size:14px; }
     .login-box button{ background: var(--accent); color:#fff; border:none; padding:10px; border-radius:6px; cursor:pointer; }
     .login-error{ color:#a33; font-size:12px; margin:0; }
+
+    .ebooks-main{ overflow-y:auto; }
+    .ebooks-login{ display:flex; align-items:center; justify-content:center; min-height:60vh; }
+    .ebooks-login form{ background:#fff; padding:24px; border-radius:8px; display:flex; flex-direction:column; gap:10px; width:280px; box-shadow:0 10px 30px rgba(0,0,0,0.1); }
+    .ebooks-login h2{ font-size:15px; margin:0 0 4px; }
+    .ebooks-login input{ padding:10px; border:1px solid #d8d3c8; border-radius:4px; font-size:14px; }
+    .ebooks-login button{ background: var(--accent); color:#fff; border:none; padding:10px; border-radius:6px; cursor:pointer; }
+    .ebooks-panel{ width:100%; }
+    .ebooks-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+    .ebooks-header h2{ margin:0; font-size:18px; }
+    .ebooks-header div{ display:flex; gap:8px; }
+    .btn-sair{ background:none; border:1px solid #d8d3c8; padding:10px 14px; border-radius:6px; cursor:pointer; font-size:13px; }
+    .ebooks-list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+    .ebooks-list li{ display:flex; align-items:center; gap:10px; background:#fff; border:1px solid #e3ded2; border-radius:8px; padding:10px 12px; }
+    .ebooks-list img{ width:36px; height:48px; object-fit:cover; border-radius:4px; flex-shrink:0; }
+    .ebooks-list .capa-vazia{ font-size:24px; flex-shrink:0; }
+    .ebooks-list .info{ flex:1; min-width:0; display:flex; flex-direction:column; }
+    .ebooks-list .info strong{ font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .ebooks-list .info span{ font-size:12px; color: var(--ink-soft); }
+    .ebooks-list button{ border:1px solid #d8d3c8; background:#fff; padding:6px 10px; border-radius:4px; cursor:pointer; font-size:12px; }
+    .ebooks-list button:disabled{ opacity:0.3; cursor:default; }
+    .ebooks-modal-overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; padding:16px; z-index:50; }
+    .ebooks-modal{ background:#fff; border-radius:10px; padding:24px; width:100%; max-width:520px; max-height:90vh; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+    .ebooks-modal h2{ margin:0 0 4px; font-size:16px; }
+    .ebooks-modal label{ display:flex; flex-direction:column; font-size:12px; color: var(--ink-soft); gap:4px; }
+    .ebooks-modal label.checkbox-label{ flex-direction:row; align-items:center; gap:8px; }
+    .ebooks-modal input, .ebooks-modal textarea{ font-size:14px; padding:8px; border:1px solid #d8d3c8; border-radius:4px; font-family:inherit; }
+    .ebooks-modal .hint{ font-size:12px; color: var(--accent); margin:0; }
+    .ebooks-modal .erro{ font-size:12px; color:#a33; margin:0; }
+    .ebooks-modal .capa-preview{ width:96px; height:128px; object-fit:cover; border-radius:6px; border:1px solid #d8d3c8; }
+    .ebooks-modal .actions{ flex-direction:row; gap:8px; margin-top:4px; }
+    .ebooks-modal .actions button{ flex:1; }
   </style>
 </head>
 <body>

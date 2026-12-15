@@ -1,8 +1,9 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { Markdown } from 'tiptap-markdown';
 import { COLLECTIONS } from './collections';
+import Ebooks from './Ebooks';
 
 function slugify(str) {
   return str
@@ -69,7 +70,9 @@ export default function App() {
   const [items, setItems] = useState([]);
   const [slugAtual, setSlugAtual] = useState(null);
   const [novoSlug, setNovoSlug] = useState('');
-  const config = COLLECTIONS[collectionKey];
+  const isEbooks = collectionKey === 'ebooks';
+  const ebooksRef = useRef(null);
+  const config = COLLECTIONS[collectionKey] || COLLECTIONS.livros;
   const [form, setForm] = useState(config.empty);
   const [status, setStatus] = useState('');
   const [isNew, setIsNew] = useState(false);
@@ -95,13 +98,13 @@ export default function App() {
   }, [token]);
 
   const carregarLista = useCallback(() => {
-    if (!token) return;
+    if (!token || isEbooks) return;
     authFetch(`/api/${collectionKey}`)
       .then((r) => r.json())
       .then((data) => data.sort((a, b) => (a.titulo || '').localeCompare(b.titulo || '')))
       .then(setItems)
       .catch(() => {});
-  }, [authFetch, collectionKey, token]);
+  }, [authFetch, collectionKey, isEbooks, token]);
 
   useEffect(() => {
     carregarLista();
@@ -205,67 +208,84 @@ export default function App() {
               {c.label}
             </button>
           ))}
+          <button
+            className={isEbooks ? 'tab active' : 'tab'}
+            onClick={() => setCollectionKey('ebooks')}
+          >
+            E-Books
+          </button>
         </div>
-        <button className="btn-new" onClick={novoItem}>{config.newLabel}</button>
-        <ul>
-          {items.map((item) => (
-            <li key={item.slug} className={item.slug === slugAtual ? 'active' : ''} onClick={() => abrirItem(item.slug)}>
-              <strong>{config.listTitle(item) || item.slug}</strong>
-              <span>{config.listSubtitle(item)}</span>
-            </li>
-          ))}
-        </ul>
+        {!isEbooks && <button className="btn-new" onClick={novoItem}>{config.newLabel}</button>}
+        {isEbooks && (
+          <button className="btn-new" onClick={() => ebooksRef.current?.novoEbook()}>+ Novo e-book</button>
+        )}
+        {!isEbooks && (
+          <ul>
+            {items.map((item) => (
+              <li key={item.slug} className={item.slug === slugAtual ? 'active' : ''} onClick={() => abrirItem(item.slug)}>
+                <strong>{config.listTitle(item) || item.slug}</strong>
+                <span>{config.listSubtitle(item)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </aside>
 
-      <main className="editor-pane">
-        <button className="toggle-detalhes" onClick={() => setMostrarDetalhes((v) => !v)}>
-          {mostrarDetalhes ? '▾ Ocultar detalhes' : '▸ Mostrar detalhes'}
-        </button>
-        <div className="fields" style={{ display: mostrarDetalhes ? 'grid' : 'none' }}>
-          <label>Slug (URL)
-            <input value={novoSlug} onChange={(e) => setNovoSlug(slugify(e.target.value))} placeholder="meu-item" />
-          </label>
-          {config.fields.map((f) => (
-            <label key={f.key} className={f.full ? 'full' : ''}>
-              {f.label}
-              {f.type === 'textarea' ? (
-                <textarea
-                  rows={2}
-                  value={form[f.key]}
-                  onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
-                />
-              ) : (
-                <input
-                  type={f.type || 'text'}
-                  value={form[f.key]}
-                  placeholder={f.placeholder}
-                  onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
-                />
-              )}
+      {isEbooks ? (
+        <main className="editor-pane ebooks-main">
+          <Ebooks ref={ebooksRef} />
+        </main>
+      ) : (
+        <main className="editor-pane">
+          <button className="toggle-detalhes" onClick={() => setMostrarDetalhes((v) => !v)}>
+            {mostrarDetalhes ? '▾ Ocultar detalhes' : '▸ Mostrar detalhes'}
+          </button>
+          <div className="fields" style={{ display: mostrarDetalhes ? 'grid' : 'none' }}>
+            <label>Slug (URL)
+              <input value={novoSlug} onChange={(e) => setNovoSlug(slugify(e.target.value))} placeholder="meu-item" />
             </label>
-          ))}
-        </div>
-
-        <div className="editor-body">
-          <div className="toolbar">
-            <button onClick={() => editor?.chain().focus().toggleBold().run()}><b>B</b></button>
-            <button onClick={() => editor?.chain().focus().toggleItalic().run()}><i>I</i></button>
-            <button onClick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()}>H1</button>
-            <button onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}>H2</button>
-            <button onClick={() => editor?.chain().focus().toggleBulletList().run()}>Lista</button>
-            <button onClick={() => editor?.chain().focus().toggleBlockquote().run()}>Citação</button>
+            {config.fields.map((f) => (
+              <label key={f.key} className={f.full ? 'full' : ''}>
+                {f.label}
+                {f.type === 'textarea' ? (
+                  <textarea
+                    rows={2}
+                    value={form[f.key]}
+                    onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
+                  />
+                ) : (
+                  <input
+                    type={f.type || 'text'}
+                    value={form[f.key]}
+                    placeholder={f.placeholder}
+                    onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
+                  />
+                )}
+              </label>
+            ))}
           </div>
-          <EditorContent editor={editor} className="tiptap" />
-        </div>
 
-        <div className="actions">
-          <button className="btn-save" onClick={salvar}>Salvar</button>
-          {!isNew && <button className="btn-delete" onClick={excluir}>Excluir</button>}
-        </div>
-        <div className="actions">
-          <span className="status">{status}</span>
-        </div>
-      </main>
+          <div className="editor-body">
+            <div className="toolbar">
+              <button onClick={() => editor?.chain().focus().toggleBold().run()}><b>B</b></button>
+              <button onClick={() => editor?.chain().focus().toggleItalic().run()}><i>I</i></button>
+              <button onClick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()}>H1</button>
+              <button onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}>H2</button>
+              <button onClick={() => editor?.chain().focus().toggleBulletList().run()}>Lista</button>
+              <button onClick={() => editor?.chain().focus().toggleBlockquote().run()}>Citação</button>
+            </div>
+            <EditorContent editor={editor} className="tiptap" />
+          </div>
+
+          <div className="actions">
+            <button className="btn-save" onClick={salvar}>Salvar</button>
+            {!isNew && <button className="btn-delete" onClick={excluir}>Excluir</button>}
+          </div>
+          <div className="actions">
+            <span className="status">{status}</span>
+          </div>
+        </main>
+      )}
     </div>
   );
 }

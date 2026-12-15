@@ -24,7 +24,7 @@ export const COLLECTIONS = {
     listSubtitle: (data) => data.autor,
   },
   gotas: {
-    label: 'Contra-Gotas',
+    label: 'Vídeos',
     newLabel: '+ Novo vídeo',
     fields: [
       { key: 'titulo', label: 'Título' },
